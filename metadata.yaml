@@ -1,0 +1,5 @@
+homepage: https://switchfrog.com
+documentation: https://switchfrog.com
+versions:
+  - sha: 45ea832c1856c9f891e8d3d4b47ec4c865e03bc9
+    changeNotes: Initial release.
