@@ -28,7 +28,7 @@ Register the website's exact HTTPS origin under **Websites** before testing, for
 9. Enter the publishable key.
 10. Leave **User ID** and **Account ID** blank for the basic setup.
 
-![GTM Switchfrog tag configuration showing the publishable key and All Pages trigger](docs/images/03-configure-tag.png)
+![GTM Switchfrog tag editor showing the example key field, blank User ID and Account ID fields, and All Pages trigger](docs/images/03-configure-tag.png)
 
 11. Choose a trigger. Use **Page View - All Pages** only when that GTM container and page scope are already the authenticated product surface where Switchfrog should always run. Otherwise, use an application-emitted custom event after the authenticated shell and identity are ready. Never use **Initialization**.
 12. Save the tag.
