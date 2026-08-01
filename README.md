@@ -48,7 +48,7 @@ Configure [Additional Consent Checks](https://support.google.com/tagmanager/answ
 
 The template requests only execute access to `Switchfrog.init` and `inject_script` access to the exact `https://api.switchfrog.com/sdk/v1.js` URL. It requests no DOM, data-layer, cookie, network-fetch, template-storage, or global read/write permission. See Google's [custom-template permissions policy](https://developers.google.com/tag-platform/tag-manager/templates/policies) and [template API reference](https://developers.google.com/tag-platform/tag-manager/templates/api).
 
-Manual import is the only available install path. This template has not been published to the [Community Template Gallery](https://developers.google.com/tag-platform/tag-manager/templates/gallery), and this repository does not authorize Gallery publication.
+The public source repository is [switchfrog/switchfrog-gtm-template](https://github.com/switchfrog/switchfrog-gtm-template), and Gallery publication is authorized. Until a [Community Template Gallery](https://developers.google.com/tag-platform/tag-manager/templates/gallery) listing is confirmed, install the template by manual import.
 
 ## Removal
 
