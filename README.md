@@ -23,15 +23,33 @@ Register the website's exact HTTPS origin under **Websites** before testing, for
 
 ![GTM Tag Templates list showing the imported Switchfrog template](docs/images/02-template-imported.png)
 
-7. Create a tag.
-8. Choose **Switchfrog**.
-9. Enter the publishable key.
-10. Leave **User ID** and **Account ID** blank for the basic setup.
-
-![GTM Switchfrog tag editor showing the example key field, blank User ID and Account ID fields, and All Pages trigger](docs/images/03-configure-tag.png)
-
-11. Choose a trigger. Use **Page View - All Pages** only when that GTM container and page scope are already the authenticated product surface where Switchfrog should always run. Otherwise, use an application-emitted custom event after the authenticated shell and identity are ready. Never use **Initialization**.
+7. Create a tag and choose **Switchfrog**.
+8. Enter the publishable key.
+9. In **User ID**, select the GTM variable that contains the current user's stable ID.
+10. In **Account ID**, select the GTM variable that contains the current account, organization, workspace, or tenant ID.
+11. Choose a trigger that fires after those variables are available. Reuse an existing authenticated or identity-ready trigger when possible. Never use **Initialization**.
 12. Save the tag.
+
+Mapping identity is strongly recommended. Without identity variables, Switchfrog activity cannot be attributed to a specific user or account. Prefer stable opaque IDs. Email is supported as User ID when your privacy policy and consent choices permit sending it to Switchfrog.
+
+These GTM values are browser-observed, not verified. They do not prove that the browser belongs to the reported user or account. For logged-out sites or diagnostic installs, **User ID** and **Account ID** may remain unset. Activity without identity values is unattributed.
+
+![GTM Switchfrog tag editor with the user and account Data Layer Variables selected](docs/images/03-configure-tag.png)
+
+### If those variables do not exist
+
+Ask an engineer or agent to push both current values with one GTM event:
+
+```js
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: "switchfrog_identity_ready",
+  switchfrog_user_id: currentUser.id,
+  switchfrog_account_id: currentAccount.id,
+});
+```
+
+In GTM, create Data Layer Variables for `switchfrog_user_id` and `switchfrog_account_id`, select them in the Switchfrog tag, and trigger the tag on the custom event `switchfrog_identity_ready`.
 
 ## Test, then publish
 
@@ -63,7 +81,7 @@ Pause or remove the Switchfrog tag, then **Submit** and **Publish** the containe
 
 The template always loads `https://api.switchfrog.com/sdk/v1.js`.
 
-**User ID** and **Account ID** are optional, unverified, opaque identifiers. Never use direct personal data such as an email address. For SPA identity changes, emit an application-ready custom event after the authenticated shell and identity are ready.
+**User ID** and **Account ID** are optional, browser-observed, unverified identifiers. Prefer stable opaque IDs. Email is supported as User ID when the site's privacy policy and consent choices permit sending it to Switchfrog. For initial SPA identity readiness, emit an application-ready custom event after the authenticated shell and identity are ready. In-place logout, user switching, account switching, reset, and session rotation are unsupported.
 
 Set GTM Additional Consent Checks according to the site's policy. If you set default consent, do so on **Consent Initialization** before the Switchfrog tag can fire. The Switchfrog tag itself must never use **Initialization**.
 
@@ -80,6 +98,6 @@ Manual imports do not receive Gallery updates. Gallery publication is authorized
 <summary>Have an agent install this for you</summary>
 
 ```text
-Use the current repository and official Google Tag Manager documentation. Sign in only through a user-controlled session. Install the checked-in template in a GTM Web container, leaving User ID and Account ID blank unless the user supplies approved opaque identifiers. Preserve the site's consent policy. Do not use Initialization for the Switchfrog tag. Verify both Tag Assistant (Switchfrog appears under Tags Fired) and accepted Switchfrog activity. Stop before accepting legal terms, submitting to the Community Template Gallery, or publishing a production container.
+Install Switchfrog using https://github.com/switchfrog/switchfrog-gtm-template and official Google Tag Manager documentation. Inspect the application and GTM Web container for existing variables that expose browser-observed IDs for the current signed-in user and for the current account, organization, workspace, or tenant. Reuse those variables and an existing authenticated or identity-ready trigger when they are reliable. If either variable is missing, add the documented switchfrog_identity_ready data-layer push and create only the missing Data Layer Variables. Map the variables to the Switchfrog User ID and Account ID fields. Prefer stable opaque IDs; email is supported as User ID when the site's privacy policy and consent choices permit it. Preserve the site's consent and Content Security Policy. Use only a user-controlled signed-in session. Verify the tag in Tag Assistant and confirm attributed Switchfrog activity. Stop before accepting legal terms, changing the Community Template Gallery submission, or publishing a production container.
 ```
 </details>

@@ -27,14 +27,14 @@ ___TEMPLATE_PARAMETERS___
     "name": "userId",
     "displayName": "User ID",
     "simpleValueType": true,
-    "help": "Optional unverified internal identifier. Do not use direct personal information such as an email address."
+    "help": "Recommended. Choose a GTM variable that resolves to the current user's stable ID. Prefer an opaque internal ID; email is supported when your privacy policy and consent allow it."
   },
   {
     "type": "TEXT",
     "name": "accountId",
     "displayName": "Account ID",
     "simpleValueType": true,
-    "help": "Optional unverified internal identifier. Do not use direct personal information such as an email address."
+    "help": "Recommended. Choose a GTM variable that resolves to the current account, organization, workspace, or tenant ID."
   }
 ]
 
@@ -263,4 +263,4 @@ scenarios:
 setup: ''
 
 ___NOTES___
-Optional nonblank user and account IDs are unverified and passed through. Do not use direct personal information such as email addresses. Each tag execution initializes one project-scoped client, then initiates start without identity or identify with identity. Repeated executions for one project and executions for different projects are supported. Tag success reports initiation after SDK load, not server acceptance.
+User and account IDs are optional browser-observed identifiers. Map existing GTM variables when available; leaving both blank creates unattributed activity. Prefer stable opaque identifiers. Email is supported as User ID when the customer's privacy policy and consent allow it. Each tag execution initializes one project-scoped client, then initiates start without identity or identify with identity. Repeated executions for one project and executions for different projects are supported. Tag success reports initiation after SDK load, not server acceptance.
