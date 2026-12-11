@@ -1,12 +1,30 @@
 # Install Switchfrog with Google Tag Manager
 
-This template loads Switchfrog through a Google Tag Manager (GTM) Web container. Manual import is available now; a Community Template Gallery listing is pending.
+Choose the template that matches the SDK major in your Site’s installation instructions.
+
+| SDK | Template | Installation guide |
+| --- | --- | --- |
+| v2 | [Versioned manual-import file](v2/template.tpl) | [SDK v2 with Google Tag Manager](https://docs.switchfrog.com/sdk/integrations/google-tag-manager) |
+| v1 | [Root template](template.tpl) | [SDK v1 with Google Tag Manager](https://docs.switchfrog.com/v1/integrations/tag-managers-and-cms#google-tag-manager) |
+
+## Import SDK v2
+
+1. In your Switchfrog Site, open **Settings → Installation**. Confirm that the Site offers SDK v2 and that the exact website origin is registered.
+2. [Download the SDK v2 template from Switchfrog Docs](https://docs.switchfrog.com/integrations/gtm/template-v2.tpl). In your GTM Web container, open **Templates → Tag Templates → New**, choose **Import** in the Template Editor menu, select the file and save.
+3. Create a tag using **Switchfrog SDK v2**. Select **Start collection** and enter the Site’s publishable key. This template loads the production SDK. For a staging Site or a proxy, follow the [Custom HTML instructions](https://docs.switchfrog.com/sdk/integrations/google-tag-manager#custom-html).
+4. If a consent manager controls analytics, have it set the initial consent state before the tag can fire. Require `analytics_storage` for Start and identity actions. Fire Start on grant, **Stop collection** on withdrawal, and Start again on regrant. The Stop tag must be able to fire while consent is denied. Use Tag Assistant Preview to verify all three transitions before publishing your container.
+
+Choose one installer per page. The v2 manual-import file has its own versioned path. The root template and Gallery version history continue to target SDK v1.
+
+## Install SDK v1
+
+The remaining steps apply to the root v1 template. GTM consent checks can gate its initial firing. If your installation needs to handle withdrawal after startup on the same page, use the [held v1 consent setup](https://docs.switchfrog.com/v1/guides/consent#apply-the-current-decision) as the page’s only Switchfrog installation.
 
 ## Get your publishable key
 
 1. Sign up at [switchfrog.com](https://switchfrog.com) and complete onboarding.
 2. Create a Site if onboarding asks, using the website where Switchfrog should run.
-3. In the Site's **Install** screen, choose **Google Tag Manager** and copy the publishable key.
+3. In the Site's **Settings → Installation** tab, choose **Google Tag Manager** and copy the publishable key.
 
 ![Switchfrog Site Install screen with Google Tag Manager selected and the publishable key ready to copy](docs/images/01-switchfrog-site-install.png)
 
